@@ -1,0 +1,384 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #100d16;
+  --color-night: #17131f;
+  --color-panel: #1f1a2b;
+  --color-panel-2: #282236;
+  --color-edge: #3d3452;
+  --color-stone: #8a8494;
+  --color-mist: #b9b2c6;
+  --color-bone: #f4efe6;
+  --color-gold: #f2c14e;
+  --color-gold-dark: #a77a22;
+  --color-crimson: #d63a44;
+  --color-crimson-dark: #8a1f2a;
+  --color-cyan: #5ee3f0;
+  --color-arcane: #6a46a8;
+  --color-venom: #7dff7a;
+  --font-pixel: 'Silkscreen', ui-monospace, monospace;
+  --font-fantasy: 'Cinzel', Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background: #100d16;
+    color: #f4efe6;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* Only the regular pixel face is bundled; never smear it into a fake bold. */
+    font-synthesis: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(106, 70, 168, 0.28), transparent 60%),
+      radial-gradient(90% 60% at 50% 120%, rgba(214, 58, 68, 0.12), transparent 60%),
+      #100d16;
+  }
+}
+
+/* Component classes live in the components layer so Tailwind utilities
+   (px-2, items-start, text-sm, ...) can still adjust them. */
+@layer components {
+  .pixel-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .pixel-img {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .font-pixel {
+    letter-spacing: 0;
+  }
+
+  /* Panels: stone slabs with a carved inner edge. */
+  .panel {
+    background: linear-gradient(180deg, #241e32 0%, #1c1727 100%);
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #3d3452,
+      inset 0 3px 0 2px rgba(255, 255, 255, 0.04),
+      0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .panel-gold {
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #a77a22,
+      inset 0 0 18px rgba(242, 193, 78, 0.15),
+      0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .panel-crimson {
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #8a1f2a,
+      inset 0 0 18px rgba(214, 58, 68, 0.18),
+      0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Chunky pixel buttons with a pressed state. */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-family: 'Silkscreen', ui-monospace, monospace;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #f4efe6;
+    background: linear-gradient(180deg, #3a3150 0%, #2b243b 100%);
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      0 4px 0 #0b0910;
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease,
+      filter 120ms ease;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      0 1px 0 #0b0910;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.7) brightness(0.65);
+  }
+
+  .btn:focus-visible,
+  .chip:focus-visible,
+  .tile:focus-visible {
+    outline: 3px solid #5ee3f0;
+    outline-offset: 3px;
+  }
+
+  .btn-gold {
+    color: #1a1424;
+    background: linear-gradient(180deg, #ffd96a 0%, #f2c14e 45%, #c99526 100%);
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      0 4px 0 #6b4c12,
+      0 0 22px rgba(242, 193, 78, 0.25);
+  }
+
+  .btn-gold:active:not(:disabled) {
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 2px 0 rgba(255, 255, 255, 0.5),
+      0 1px 0 #6b4c12;
+  }
+
+  .btn-crimson {
+    background: linear-gradient(180deg, #e04a54 0%, #b02a34 100%);
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 2px 0 rgba(255, 255, 255, 0.2),
+      0 4px 0 #5a1018;
+  }
+
+  .btn-cyan {
+    color: #0b1a1e;
+    background: linear-gradient(180deg, #8af0f8 0%, #5ee3f0 50%, #2aa8b8 100%);
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 2px 0 rgba(255, 255, 255, 0.45),
+      0 4px 0 #14606a;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    box-shadow: 0 0 0 2px #3d3452;
+    min-height: 40px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  /* Selection chips (editor palettes, ratings). */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    background: #241e32;
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #3d3452;
+    font-family: 'Silkscreen', ui-monospace, monospace;
+    font-size: 0.85rem;
+    color: #f4efe6;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 80ms ease;
+  }
+
+  .chip[aria-pressed='true'] {
+    background: #3a2e14;
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #f2c14e,
+      0 0 14px rgba(242, 193, 78, 0.3);
+  }
+
+  .chip:active {
+    transform: translateY(1px);
+  }
+
+  .chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Grid tiles in the Dungeon Forge. */
+  .tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    border-radius: 3px;
+    background: #2a2436;
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #3d3452;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .tile[data-kind='pit'] {
+    background: #050308;
+  }
+
+  .tile[data-kind='trap'] {
+    background: #3a1e26;
+  }
+
+  /* Bars */
+  .bar {
+    position: relative;
+    height: 12px;
+    border-radius: 2px;
+    background: #0b0910;
+    box-shadow: 0 0 0 2px #0b0910;
+    overflow: hidden;
+  }
+
+  .bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    transition: width 260ms ease;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .title-glow {
+    text-shadow:
+      0 2px 0 #6b4c12,
+      0 4px 0 #0b0910,
+      0 0 24px rgba(242, 193, 78, 0.45);
+  }
+
+  .logo-text {
+    background: linear-gradient(180deg, #fff3b0 0%, #f2c14e 45%, #c98a1e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 #4a2e08) drop-shadow(0 0 18px rgba(242, 193, 78, 0.35));
+  }
+
+  .enter {
+    animation: float-up 320ms ease both;
+  }
+
+  .pulse-gold {
+    animation: pulse-gold 2.4s ease-in-out infinite;
+  }
+
+  .flicker {
+    animation: flicker 3s ease-in-out infinite;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #3d3452 transparent;
+  }
+}
+
+@keyframes float-up {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-gold {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #a77a22,
+      0 0 0 rgba(242, 193, 78, 0);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px #0b0910,
+      inset 0 0 0 2px #f2c14e,
+      0 0 26px rgba(242, 193, 78, 0.45);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.82;
+  }
+  55% {
+    opacity: 0.95;
+  }
+}
+
+/* Inline launch screen: shed detail as the post unit gets shorter, so it
+   never clips or scrolls inside the feed. Unlayered so it wins over utilities. */
+@media (max-height: 430px) {
+  .splash-tip {
+    display: none;
+  }
+}
+
+@media (max-height: 340px) {
+  .splash {
+    gap: 0.4rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .splash-art {
+    display: none;
+  }
+  .splash-logo {
+    font-size: 1.5rem;
+  }
+  .splash-title {
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-height: 260px) {
+  .splash-meta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

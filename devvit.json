@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "lair-cycle",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "height": "tall"
+      },
+      "game": {
+        "entry": "game.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": [
+        "SUBMIT_COMMENT"
+      ]
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Lair Cycle: new game post",
+        "description": "Create a post where players can enter today's lair",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Lair Cycle: run daily maintenance",
+        "description": "Advance the daily cycle now (safe to repeat)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/run-maintenance"
+      },
+      {
+        "label": "Lair Cycle: skip to next phase (testing)",
+        "description": "Test subreddits only: jump to the next close, Forge deadline or new day",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/skip-phase"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install",
+    "onAppUpgrade": "/internal/triggers/on-app-upgrade"
+  },
+  "scheduler": {
+    "tasks": {
+      "cycle-tick": {
+        "endpoint": "/internal/scheduler/cycle-tick",
+        "cron": "* * * * *"
+      }
+    }
+  },
+  "settings": {
+    "subreddit": {
+      "closeHourUtc": {
+        "type": "number",
+        "label": "Leaderboard close hour (UTC)",
+        "helpText": "Scored runs close and the champion is crowned at this hour (1-22). Default 20.",
+        "defaultValue": 20
+      },
+      "deadlineHourUtc": {
+        "type": "number",
+        "label": "Warden deadline hour (UTC)",
+        "helpText": "The champion must submit tomorrow's lair before this hour, after the close hour. Default 23.",
+        "defaultValue": 23
+      },
+      "demoCycleMinutes": {
+        "type": "number",
+        "label": "Demo mode: minutes per day (0 = real days)",
+        "helpText": "For playtesting only. When set (10-720), a whole daily cycle runs in this many minutes.",
+        "defaultValue": 0
+      },
+      "autoDailyPost": {
+        "type": "boolean",
+        "label": "Create a new post for each daily lair",
+        "helpText": "Each post gets a pinned results thread for opt-in score comments.",
+        "defaultValue": true
+      },
+      "testingTools": {
+        "type": "boolean",
+        "label": "Enable the moderator time skip (testing)",
+        "helpText": "Always on in playtest subreddits (names ending in _dev). Elsewhere it lets moderators end the current day early, so leave it off in real communities.",
+        "defaultValue": false
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "lair_cycle_dev"
+  }
+}
